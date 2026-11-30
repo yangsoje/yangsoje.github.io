@@ -1,85 +1,42 @@
 <!DOCTYPE html>
 <html lang="ko">
-    <head>
-        <meta charset="UTF-8">
-        <title>양소제 자기소개 홈페이지</title>
-        <link rel="stylesheet" href="style.css">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>양소제 | Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:#f6f1e7;color:#2f352f;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all}
+main{width:100%;max-width:520px;background:#fffdf8;border:2px solid #2f352f;border-radius:24px;box-shadow:8px 8px 0 #a9c3a0;padding:40px 28px;text-align:center}
+.avatar{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:#a9c3a0;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800}
+h1{font-size:2rem}
+section{margin-top:28px;padding-top:24px;border-top:2px dashed #cfc8b8;text-align:left}
+h2{font-size:1.1rem;margin-bottom:8px}
+.link{display:block;margin-top:10px;padding:12px 16px;border:2px solid #2f352f;border-radius:12px;color:inherit;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.link:hover{background:#e3eddf}
+footer{margin-top:28px;font-size:.85rem;color:#666b63;text-align:center}
+</style>
 </head>
 <body>
-    <div class="page">
-        <header class="header">
-            <h1>양소제 자기소개</h1>
-            <p class="subtitle">카드형태 스타일 간단 포트폴리오</p>
-        </header>
-
-        <main class="container">
-            <section class="profile-card">
-                <div class="profile-left">
-                    <div class="avatar">
-                        <span>HG</span>
-                    </div>
-                </div>
-                <div class="profile-right">
-                    <h2>양소제</h2>
-                    <p class="profile-role">컴퓨터공학 전공 대학생</p>
-                    <p class="profile-summary">
-                        안녕하세요, 21살 컴퓨터공학 전공 양소제입니다.
-                        프로그래밍 실력을 키우기 위해 열심히 노력하고 있습니다.
-                    </p>
-
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <span class="info-label">나이</span>
-                            <span class="info-value">21살</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">전공</span>
-                            <span class="info-value">컴퓨터공학</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">취미</span>
-                            <span class="info-value">책읽기</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">특기</span>
-                            <span class="info-value">감정조절</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section-card">
-                <h3>About Me</h3>
-                <p>
-                    제 특기는 감정을 잘 조절하는 것입니다.
-                    화가 나는 상황일 때 바로 감정을 표현하기 보다는 한 번 더 생각하고 차분하게 말하기 위해 노력합니다.
-                    그래서 친구들과의 다툼이 생겼을 때 차분하게 대화를 하며 상황을 해결합니다.
-                </p>
-            </section>
-
-            <section class="section-card">
-                <h3>관심 분야</h3>
-                <ul class="tag-list">
-                    <li class="tag">웹 개발</li>
-                    <li class="tag">알고리즘 공부</li>
-                    <li class="tag">인공지능 기초</li>
-                </ul>
-            </section>
-
-            <section class="section-card">
-                <h3>개인 포트폴리오 (AI 및 SW 관련 경력 및 경험 기술, *없을 시, 대학생활의 목표 기술)</h3>
-                <p>
-                    저는 컴퓨터 공학과의 신입생입니다.
-                    저는 파이썬을 활용한 기초 코딩 연습을 하고 있습니다.
-                    앞으로 대학생활에서 전공 핵심 과목을 학습한 뒤, AI 분야를 심화 학습하여 프로젝트를 수행할 수 있는 역량을 갖추는 것이 목표입니다.
-                </p>
-            </section>
-
-            <footer class="footer">
-                <p>@ 2026 Yang So Je - Personal Intro Page</p>
-            </footer>
-        </main>
-    </div>
+<main>
+  <div class="avatar" aria-hidden="true">양</div>
+  <h1>양소제</h1>
+  <p>컴퓨터공학을 전공하는 학생입니다.</p>
+  <section>
+    <h2>소개</h2>
+    <p>한국기술교육대학교 컴퓨터공학과에 재학 중입니다.</p>
+  </section>
+  <section>
+    <h2>프로젝트</h2>
+    <a class="link" href="https://github.com/yangsoje/weather-report-app">weather-report-app<br><small>Python · GitHub에서 보기</small></a>
+    <a class="link" href="https://github.com/yangsoje/python-prime-number">python-prime-number<br><small>Python · GitHub에서 보기</small></a>
+  </section>
+  <section>
+    <h2>연락처</h2>
+    <a class="link" href="mailto:snosn@koreatech.ac.kr">이메일 · snosn@koreatech.ac.kr</a>
+    <a class="link" href="https://github.com/yangsoje">GitHub · yangsoje</a>
+  </section>
+  <footer>© 2026 양소제</footer>
+</main>
 </body>
-
 </html>
