@@ -7,13 +7,20 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:#f6f1e7;color:#2f352f;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all}
-main{width:100%;max-width:520px;background:#fffdf8;border:2px solid #2f352f;border-radius:24px;box-shadow:8px 8px 0 #a9c3a0;padding:40px 28px;text-align:center}
+main{width:100%;max-width:640px;background:#fffdf8;border:2px solid #2f352f;border-radius:24px;box-shadow:8px 8px 0 #a9c3a0;padding:40px 28px;text-align:center}
 .avatar{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:#a9c3a0;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800}
 h1{font-size:2rem}
 section{margin-top:28px;padding-top:24px;border-top:2px dashed #cfc8b8;text-align:left}
 h2{font-size:1.1rem;margin-bottom:8px}
 .link{display:block;margin-top:10px;padding:12px 16px;border:2px solid #2f352f;border-radius:12px;color:inherit;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
 .link:hover{background:#e3eddf}
+.link small{font-weight:400}
+h3{font-size:1rem;margin:20px 0 6px}
+ul,ol{padding-left:20px}
+li{margin:2px 0}
+pre{background:#f1ece0;border:1px solid #cfc8b8;border-radius:10px;padding:12px;overflow-x:auto;font-size:.8rem;line-height:1.5;text-align:left}
+code{font-family:Consolas,monospace}
+.note{font-size:.85rem;color:#666b63}
 footer{margin-top:28px;font-size:.85rem;color:#666b63;text-align:center}
 </style>
 </head>
@@ -29,7 +36,72 @@ footer{margin-top:28px;font-size:.85rem;color:#666b63;text-align:center}
   <section>
     <h2>프로젝트</h2>
     <a class="link" href="https://github.com/hwangjh0220/minigame_poject">미니 게임 만들기 (4인 팀 프로젝트)<br><small>담당: 가위바위보 게임 제작 · GitHub에서 보기</small></a>
-    <a class="link" href="https://github.com/hwangjh0220/Autofit_teamproject">Autofit (4인 팀 프로젝트)<br><small>담당: 날씨·미세먼지 정보를 바탕으로 한 AI 옷차림 추천 · GitHub에서 보기</small></a>
+    <a class="link" href="#autofit">Autofit (4인 팀 프로젝트)<br><small>담당: 옷장 데이터와 추천 로직 · 상세 보기</small></a>
+  </section>
+  <section id="autofit">
+    <h2>Autofit 프로젝트 상세</h2>
+    <p class="note">창의적공학설계 최종 프로젝트 · 4인 팀 · 2026년 11월 · Python 3.10+</p>
+
+    <h3>1. 프로젝트 소개</h3>
+    <p>큰 일교차, 강수, 미세먼지를 매일 직접 확인하고 옷장에서 옷을 고르는 데 드는 시간과 피로를 줄이려고 만든 프로그램입니다. 실시간 날씨·미세먼지 정보와 내 옷장 파일을 합쳐서, 매일 아침 7시에 텔레그램으로 오늘의 옷차림을 자동으로 보내 줍니다.</p>
+    <ul>
+      <li>내 위치(위도·경도)의 실시간 기온, 습도, 비·눈 여부, 미세먼지 수집 (기상청·에어코리아 공공데이터 API)</li>
+      <li>내 옷장 파일(wardrobe.json)에서 오늘 기온에 맞는 옷만 골라 추천하고, 생성형 AI(Gemini)가 읽기 편한 문장으로 정리</li>
+      <li>비·눈이 오면 우산, 미세먼지가 심하면 마스크 안내</li>
+      <li>매일 오전 7시 자동 알림 (텔레그램 봇, GitHub Actions 지원)</li>
+    </ul>
+    <p>프로그램은 역할별로 4개 파일로 나누었습니다.</p>
+    <ul>
+      <li><b>main.py</b>: 설정 확인, 전체 실행, 매일 아침 스케줄링</li>
+      <li><b>weather.py</b>: 위치를 기상청 격자 좌표로 변환하고 날씨·미세먼지 수집</li>
+      <li><b>recommendation.py</b>: 기온에 맞는 옷 고르기, 소지품 안내, 추천 문장 정리(Gemini)</li>
+      <li><b>notifier.py</b>: 메시지 제작과 텔레그램 발송</li>
+    </ul>
+
+    <h3>2. 실행 방법</h3>
+    <ol>
+      <li>코드를 받고 가상환경을 켭니다.
+<pre><code>git clone https://github.com/hwangjh0220/Autofit_teamproject.git
+cd Autofit_teamproject
+python -m venv venv
+venv\Scripts\activate      # Mac/Linux: source venv/bin/activate</code></pre></li>
+      <li>필요한 파이썬 패키지를 설치합니다.
+<pre><code>pip install -r requirements.txt</code></pre></li>
+      <li>프로젝트 폴더에 <code>.env</code> 파일을 만들고 아래 값을 적습니다. 내 옷 목록은 <code>data/wardrobe.json</code>에 적습니다.
+<pre><code>DATA_GO_KR_KEY=공공데이터포털 인증키
+LOCATION_LAT=내 위치 위도
+LOCATION_LON=내 위치 경도
+TELEGRAM_BOT_TOKEN=텔레그램 봇 토큰
+TELEGRAM_CHAT_ID=텔레그램 채팅방 ID
+GEMINI_API_KEY=Gemini API 키 (선택, 없으면 규칙 기반 추천)
+GEMINI_MODEL=사용할 Gemini 모델 이름 (선택)</code></pre></li>
+      <li>실행합니다.
+<pre><code>python main.py --once   # 즉시 1회 실행 (테스트)
+python main.py          # 매일 07:00에 자동 발송 대기</code></pre></li>
+    </ol>
+
+    <h3>3. 내가 맡은 부분: 코디 추천 엔진</h3>
+    <p>담당: 옷장 데이터와 추천 로직</p>
+    <p>날씨 데이터가 들어오면 오늘 입을 옷과 챙길 물건을 한 문장으로 정리해 돌려주는 부분입니다. 아래 순서로 동작합니다.</p>
+    <ol>
+      <li><b>날씨 데이터 받기</b>: <code>main.py</code>가 <code>get_ai_outfit_rec(weather_data)</code>를 부르면 날씨 값을 내가 쓰는 형식으로 정리합니다.</li>
+      <li><b>체감온도와 미세먼지 등급 계산</b>: 바람을 반영한 체감온도(<code>feels_like</code>)와, 미세먼지·초미세먼지 중 더 나쁜 쪽의 등급(<code>pm_grade</code>)을 구합니다.</li>
+      <li><b>옷장에서 옷 고르기</b>: 옷마다 적어 둔 입기 좋은 기온 범위에 오늘 기온이 들어오는 옷을 상의·하의·겉옷으로 나눠 고릅니다(<code>pick_clothes</code>).</li>
+      <li><b>챙길 물건 덧붙이기</b>: 일교차가 크면 벗고 입기 편한 겉옷, 비 올 확률이 높으면 우산, 미세먼지가 나쁘면 마스크를 안내합니다(<code>rule_based_advice</code>).</li>
+      <li><b>문장 다듬기</b>: Gemini가 위 내용을 5줄 이내의 읽기 편한 문장으로 바꿉니다. 키가 없거나 호출이 실패하면 3~4단계 결과를 그대로 돌려줍니다(<code>generate_outfit_advice</code>).</li>
+    </ol>
+    <p><b>중요하게 생각하는 부분: 다른 팀원의 부분과 충돌하지 않게 하는 것</b><br>
+    혼자 하는 프로젝트가 아닌 팀 프로젝트여서, 최대한 다른 사람의 부분과 충돌하지 않게 하려고 노력했습니다.</p>
+    <p class="note">옷장 데이터(wardrobe.json) 예시</p>
+<pre><code>{"name": "회색 맨투맨", "category": "상의", "min_temp": 8, "max_temp": 18},
+{"name": "청바지", "category": "하의", "min_temp": 5, "max_temp": 24},
+{"name": "트렌치코트", "category": "겉옷", "min_temp": 9, "max_temp": 17}</code></pre>
+
+    <h3>4. 느낀 점과 앞으로 고칠 점</h3>
+     <p>이번 프로젝트에서 저는 날씨와 미세먼지 정보를 보고 옷차림을 추천해 주는 부분을 맡았습니다. 기온, 강수확률, 미세먼지 상태에 맞는 옷을 옷장 데이터에서 고르고, Gemini가 이를 읽기 편한 문장으로 정리해 주도록 만들었습니다. 다만 AI의 도움을 많이 받다 보니 과제를 끝내는 데만 신경 쓰고, 코드가 어떤 원리로 동작하는지는 충분히 이해하지 못한 부분이 있어 아쉬웠습니다. 또 팀원의 main.py와 함수 이름이 달라 연동 오류가 났던 일을 겪으며, 각자 만든 부분이 다른 부분과 연결됐을 때도 잘 동작하는지 미리 확인해야 한다는 것을 배웠습니다. 앞으로는 AI가 알려준 내용을 그대로 쓰기보다 이해한 뒤에 활용하고, 사람마다 다른 추위 정도를 반영하거나 AI 응답이 늦어질 때를 대비한 시간 제한을 넣는 등 추천 로직을 더 보완하고 싶습니다.</p>
+
+    
+    <a class="link" href="https://github.com/hwangjh0220/Autofit_teamproject">GitHub에서 전체 코드 보기</a>
   </section>
   <section>
     <h2>연락처</h2>
